@@ -1,0 +1,98 @@
+[
+  {
+    "priority": "Critical",
+    "focus_area": "Store-SKU Pocket Investigation",
+    "target": "STR-012 x Hydrating Facial Cleanser 200ml",
+    "estimated_exposure": 1959.24,
+    "supporting_evidence": "Observed 174 missing units vs. expected 22.8 (Poisson deviance=20.11, score=20.11).",
+    "recommended_action": "Conduct targeted shelf-to-backroom audit for SKU-081 at STR-012 and verify high-value display security and replenishment check-ins."
+  },
+  {
+    "priority": "Critical",
+    "focus_area": "Store-SKU Pocket Investigation",
+    "target": "STR-011 x Cashew Butter Cups 120g",
+    "estimated_exposure": 970.7,
+    "supporting_evidence": "Observed 170 missing units vs. expected 29.5 (Poisson deviance=17.72, score=17.72).",
+    "recommended_action": "Conduct targeted shelf-to-backroom audit for SKU-059 at STR-011 and verify high-value display security and replenishment check-ins."
+  },
+  {
+    "priority": "Critical",
+    "focus_area": "Store-SKU Pocket Investigation",
+    "target": "STR-003 x Oat Barista Blend 1L",
+    "estimated_exposure": 964.72,
+    "supporting_evidence": "Observed 248 missing units vs. expected 44.0 (Poisson deviance=21.22, score=21.22).",
+    "recommended_action": "Conduct targeted shelf-to-backroom audit for SKU-038 at STR-003 and verify high-value display security and replenishment check-ins."
+  },
+  {
+    "priority": "High",
+    "focus_area": "Expiry & Markdown Controls",
+    "target": "Meat & Seafood (Perishable Cold-Chain)",
+    "estimated_exposure": 126427.69,
+    "supporting_evidence": "1,523 anomalous spoilage/expiry events detected in Meat & Seafood totaling $126427.69 (chain spoilage anomaly loss: $211671.81).",
+    "recommended_action": "Enforce FEFO rotation checks at 48-hour expiry horizon, automate markdown triggers, and mandate timely write-off entry in stock_adjustment."
+  },
+  {
+    "priority": "High",
+    "focus_area": "Store Audit & Cycle Counting",
+    "target": "Jersey City Express (STR-003)",
+    "estimated_exposure": 48529.37,
+    "supporting_evidence": "Shrinkage rate 0.669% (chain median 0.397%), 663 detected anomalies, total estimated loss $48,529.37.",
+    "recommended_action": "Schedule weekly blind cycle counts on top-10 discrepant SKUs at Jersey City Express and audit POS/receiving reconciliation logs."
+  },
+  {
+    "priority": "High",
+    "focus_area": "Store Audit & Cycle Counting",
+    "target": "Chicago Loop Fresh (STR-006)",
+    "estimated_exposure": 46743.96,
+    "supporting_evidence": "Shrinkage rate 0.606% (chain median 0.397%), 661 detected anomalies, total estimated loss $46,743.96.",
+    "recommended_action": "Schedule weekly blind cycle counts on top-10 discrepant SKUs at Chicago Loop Fresh and audit POS/receiving reconciliation logs."
+  },
+  {
+    "priority": "High",
+    "focus_area": "Store Audit & Cycle Counting",
+    "target": "Atlanta Midtown Corner (STR-011)",
+    "estimated_exposure": 46266.83,
+    "supporting_evidence": "Shrinkage rate 0.623% (chain median 0.397%), 647 detected anomalies, total estimated loss $46,266.83.",
+    "recommended_action": "Schedule weekly blind cycle counts on top-10 discrepant SKUs at Atlanta Midtown Corner and audit POS/receiving reconciliation logs."
+  },
+  {
+    "priority": "High",
+    "focus_area": "High-Value SKU Protection",
+    "target": "Lean Ground Beef 500g (SKU-063)",
+    "estimated_exposure": 32021.43,
+    "supporting_evidence": "Rank #1 SKU by financial loss ($32021.43), 2,919 missing units across 286 anomalies.",
+    "recommended_action": "Implement daily spot-counts and supplier delivery quantity verification for SKU-063."
+  },
+  {
+    "priority": "Medium",
+    "focus_area": "Shift Handover & Receiving Verification",
+    "target": "Night Shift Operations (SHF-03)",
+    "estimated_exposure": 99722.52,
+    "supporting_evidence": "Night shift shows the highest unexplained discrepancy rate (0.74%, 320 events). Operational process correlation only — not evidence of individual misconduct.",
+    "recommended_action": "Standardize receiving sign-offs and end-of-shift inventory handover counts during Night operations."
+  },
+  {
+    "priority": "Medium",
+    "focus_area": "Adjustment Sign & ERP Controls",
+    "target": "Chain-wide Adjustment Workflow (Top: Chicago Loop Fresh)",
+    "estimated_exposure": 34232.81,
+    "supporting_evidence": "841 anomalies linked to abnormal/negative stock adjustments (surplus value: $16608.43; highest frequency at STR-006 with 76 events).",
+    "recommended_action": "Add dual-approval and sign-validation prompts in inventory software for manual adjustments exceeding 4% of available stock."
+  },
+  {
+    "priority": "Medium",
+    "focus_area": "Barcode & SKU Labeling Integrity",
+    "target": "Meat & Seafood Variant SKUs",
+    "estimated_exposure": 15867.39,
+    "supporting_evidence": "647 paired opposite-sign discrepancy events detected (leading category: Meat & Seafood with 142 events).",
+    "recommended_action": "Audit shelf-tag barcodes and checkout PLU mappings for look-alike SKU variants (e.g., regular vs. zero-sugar or fresh vs. sensitive pack variants)."
+  },
+  {
+    "priority": "Low",
+    "focus_area": "Peak Loss Window Audit",
+    "target": "Peak Loss Date 2026-04-02",
+    "estimated_exposure": 5160.47,
+    "supporting_evidence": "3 days exceeded +2.0 SD daily loss threshold; peak day reached $5160.47 (z=5.79).",
+    "recommended_action": "Cross-check promotional surges and bulk supplier deliveries on peak-zscore dates against late receiving postings."
+  }
+]

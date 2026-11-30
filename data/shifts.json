@@ -1,0 +1,14 @@
+[
+  {
+    "shift_id": "SHF-01",
+    "shift_name": "Morning"
+  },
+  {
+    "shift_id": "SHF-02",
+    "shift_name": "Afternoon"
+  },
+  {
+    "shift_id": "SHF-03",
+    "shift_name": "Night"
+  }
+]

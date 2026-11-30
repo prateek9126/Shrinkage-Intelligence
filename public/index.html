@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TX-MGT-01 | Retail Inventory Shrinkage &amp; Loss Attribution</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/charts.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-code">TX-MGT-01</div>
+        <h1>Shrinkage Intelligence</h1>
+        <p class="brand-sub">Retail Inventory Anomaly &amp; Loss Attribution</p>
+      </div>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-btn active" data-page="overview">Executive Overview</button>
+        <button class="nav-btn" data-page="anomalies">AI Anomaly Detection</button>
+        <button class="nav-btn" data-page="attribution">Loss Attribution</button>
+        <button class="nav-btn" data-page="high-risk">High-Risk Inventory</button>
+        <button class="nav-btn" data-page="performance">Model Performance</button>
+        <button class="nav-btn" data-page="recommendations">Recommendations</button>
+      </nav>
+
+      <div class="sidebar-panel">
+        <button class="collapse-toggle" id="toggleSettingsBtn" type="button">
+          Model &amp; Threshold Settings <span>▾</span>
+        </button>
+        <form id="settingsForm" class="settings-form hidden">
+          <label>
+            Poisson Matrix Rank (r): <span id="rankVal">3</span>
+            <input type="range" id="cfgRank" min="1" max="6" step="1" value="3" />
+          </label>
+          <label>
+            L2 Regularization
+            <select id="cfgL2">
+              <option value="0.01">0.01</option>
+              <option value="0.05" selected>0.05</option>
+              <option value="0.1">0.10</option>
+              <option value="0.25">0.25</option>
+            </select>
+          </label>
+          <label>
+            Detection Cutoff (Medium Z): <span id="medVal">2.33</span>
+            <input type="range" id="cfgMed" min="1.5" max="3.5" step="0.05" value="2.33" />
+          </label>
+          <label>
+            High Risk Z: <span id="highVal">3.09</span>
+            <input type="range" id="cfgHigh" min="2.5" max="4.5" step="0.05" value="3.09" />
+          </label>
+          <label>
+            Critical Risk Z: <span id="critVal">3.72</span>
+            <input type="range" id="cfgCrit" min="3.2" max="5.5" step="0.05" value="3.72" />
+          </label>
+          <label>
+            IForest Contamination: <span id="contamVal">0.06</span>
+            <input type="range" id="cfgContam" min="0.01" max="0.12" step="0.01" value="0.06" />
+          </label>
+          <button type="submit" class="btn-primary btn-sm" id="recomputeBtn">Re-Run Pipeline</button>
+        </form>
+      </div>
+
+      <div class="sidebar-status" id="sidebarStatus">
+        <div><strong>Storage:</strong> <code>json_file (/data)</code></div>
+        <div id="statusWindow">Loading metadata...</div>
+        <div id="statusMatrix"></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h2 id="pageTitle">Executive Overview</h2>
+          <p id="pageSubtitle" class="page-subtitle">
+            Inspired by Farias, Li, &amp; Peng (MSOM 2024, DOI: 10.1287/msom.2023.0146)
+          </p>
+        </div>
+        <div class="header-pill" id="headerBadge">Node.js + Express + JSON Store</div>
+      </header>
+
+      <div id="loadingBanner" class="loading-banner hidden">Running computation and updating dashboard...</div>
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <!-- PAGE 1: EXECUTIVE OVERVIEW -->
+      <section id="page-overview" class="page-view active">
+        <div class="banner-info">
+          Cross-sectional <strong>Store × SKU</strong> Low-Rank Poisson modelling estimates expected discrepancy rates while tracking missing-stock financial losses separately from negative overages.
+        </div>
+        <div class="kpi-grid kpi-grid-6" id="overviewKpis"></div>
+        <div class="chart-grid-2">
+          <div class="card"><div id="chartMonthlyTrend" class="chart-box"></div></div>
+          <div class="card"><div id="chartStoreComparison" class="chart-box"></div></div>
+          <div class="card"><div id="chartCategoryShrinkage" class="chart-box"></div></div>
+          <div class="card"><div id="chartDiscrepancyDist" class="chart-box"></div></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: AI ANOMALY DETECTION -->
+      <section id="page-anomalies" class="page-view">
+        <div class="card filter-card">
+          <div class="filter-grid">
+            <label>Store <select id="fltStore"><option value="All">All</option></select></label>
+            <label>Category <select id="fltCategory"><option value="All">All</option></select></label>
+            <label>Product <select id="fltProduct"><option value="All">All</option></select></label>
+            <label>Start Date <input type="date" id="fltStartDate" /></label>
+            <label>End Date <input type="date" id="fltEndDate" /></label>
+            <div class="risk-checks">
+              <span>Risk Levels</span>
+              <div class="checkbox-row">
+                <label><input type="checkbox" class="fltRisk" value="Low Risk" checked /> Low</label>
+                <label><input type="checkbox" class="fltRisk" value="Medium Risk" checked /> Medium</label>
+                <label><input type="checkbox" class="fltRisk" value="High Risk" checked /> High</label>
+                <label><input type="checkbox" class="fltRisk" value="Critical Risk" checked /> Critical</label>
+                <label><input type="checkbox" class="fltRisk" value="Normal" /> Normal</label>
+              </div>
+            </div>
+          </div>
+          <div class="filter-actions">
+            <button id="applyFiltersBtn" class="btn-primary" type="button">Apply Filters</button>
+            <button id="downloadAnomaliesBtn" class="btn-secondary" type="button">Download Filtered Report (CSV)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4" id="anomalyKpis"></div>
+
+        <div class="chart-grid-2">
+          <div class="card"><div id="chartCellScatter" class="chart-box"></div></div>
+          <div class="card"><div id="chartRecordScatter" class="chart-box"></div></div>
+        </div>
+
+        <div class="card table-card">
+          <h3>Cross-Sectional Store × SKU Matrix Anomalies</h3>
+          <div class="table-wrap" id="tblCellMatrix"></div>
+        </div>
+
+        <div class="card table-card">
+          <h3>Record-Level Detected Anomalies</h3>
+          <div class="table-wrap" id="tblRecordAnomalies"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: LOSS ATTRIBUTION -->
+      <section id="page-attribution" class="page-view">
+        <div class="card"><div id="chartHeatmap" class="chart-box chart-tall"></div></div>
+
+        <div class="tabs-bar" id="attrTabs">
+          <button class="tab-btn active" data-tab="store">Store Ranking</button>
+          <button class="tab-btn" data-tab="product">Product Ranking</button>
+          <button class="tab-btn" data-tab="category">Category Analysis</button>
+          <button class="tab-btn" data-tab="time">Time-Window Analysis</button>
+          <button class="tab-btn" data-tab="shift">Shift Analysis</button>
+          <button class="tab-btn" data-tab="cause">Cause &amp; Evidence</button>
+        </div>
+
+        <div id="tab-store" class="tab-panel active">
+          <div class="card"><div id="chartAttrStore" class="chart-box"></div></div>
+          <div class="card table-card"><h3>Store-Wise Shrinkage &amp; Loss Ranking</h3><div class="table-wrap" id="tblAttrStore"></div></div>
+        </div>
+
+        <div id="tab-product" class="tab-panel">
+          <div class="card"><div id="chartAttrProduct" class="chart-box chart-tall"></div></div>
+          <div class="card table-card"><h3>Top 50 High-Loss SKUs</h3><div class="table-wrap" id="tblAttrProduct"></div></div>
+        </div>
+
+        <div id="tab-category" class="tab-panel">
+          <div class="chart-grid-2">
+            <div class="card"><div id="chartAttrCatShare" class="chart-box"></div></div>
+            <div class="card"><div id="chartAttrCatRate" class="chart-box"></div></div>
+          </div>
+          <div class="card table-card"><h3>Category Comparison</h3><div class="table-wrap" id="tblAttrCategory"></div></div>
+        </div>
+
+        <div id="tab-time" class="tab-panel">
+          <div class="card"><div id="chartAttrDaily" class="chart-box"></div></div>
+          <div class="card"><div id="chartAttrWeekly" class="chart-box"></div></div>
+        </div>
+
+        <div id="tab-shift" class="tab-panel">
+          <div class="banner-warn">
+            <strong>Governance Notice:</strong> Shift-level metrics reflect operational timing (receiving, restocking, closing counts) and <strong>must not</strong> be interpreted as evidence of misconduct by any individual employee.
+          </div>
+          <div class="chart-grid-2">
+            <div class="card"><div id="chartShiftRate" class="chart-box"></div></div>
+            <div class="card"><div id="chartShiftLoss" class="chart-box"></div></div>
+          </div>
+          <div class="card table-card"><h3>Shift Discrepancy Summary</h3><div class="table-wrap" id="tblAttrShift"></div></div>
+        </div>
+
+        <div id="tab-cause" class="tab-panel">
+          <div class="card"><div id="chartAttrCause" class="chart-box"></div></div>
+          <div class="card table-card"><h3>Operational Cause Summary</h3><div class="table-wrap" id="tblAttrCause"></div></div>
+          <div class="card table-card"><h3>Sample Attributed Anomaly Evidence</h3><div class="table-wrap" id="tblAttrEvidence"></div></div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: HIGH-RISK INVENTORY -->
+      <section id="page-high-risk" class="page-view">
+        <div class="kpi-grid kpi-grid-4" id="highRiskKpis"></div>
+        <div class="chart-grid-2">
+          <div class="card"><div id="chartFreqProducts" class="chart-box chart-tall"></div></div>
+          <div class="card"><div id="chartExpiringCats" class="chart-box chart-tall"></div></div>
+        </div>
+        <div class="card table-card">
+          <h3>High-Risk Store × SKU Pockets (Cross-Sectional Poisson Alerts)</h3>
+          <div class="table-wrap" id="tblHighRiskCells"></div>
+        </div>
+        <div class="card table-card">
+          <h3>Recent Unusual Stock Movements &amp; Abnormal Adjustments</h3>
+          <div class="table-wrap" id="tblUnusualMoves"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: MODEL PERFORMANCE -->
+      <section id="page-performance" class="page-view">
+        <div class="banner-warn">
+          <strong>Prototype Evaluation Notice:</strong> Metrics below are computed against synthetic ground-truth labels (<code>is_anomaly_gt</code>, <code>scenario_label</code>) for controlled comparison and do <strong>not</strong> represent real-world deployment accuracy.
+        </div>
+        <div class="kpi-grid kpi-grid-5" id="perfKpis"></div>
+        <div class="card table-card">
+          <h3>Comparative Benchmark Table</h3>
+          <div class="table-wrap" id="tblModelComp"></div>
+        </div>
+        <div class="chart-grid-2">
+          <div class="card"><div id="chartModelBars" class="chart-box"></div></div>
+          <div class="card"><div id="chartRocCurves" class="chart-box"></div></div>
+          <div class="card"><div id="chartCmPoisson" class="chart-box"></div></div>
+          <div class="card"><div id="chartCmIforest" class="chart-box"></div></div>
+        </div>
+        <div class="card table-card">
+          <h3>Detection Rate by Operational Scenario</h3>
+          <div class="table-wrap" id="tblScenarioBreakdown"></div>
+        </div>
+        <div class="card guide-card">
+          <h3>Metric Guide for Retail Operations Managers</h3>
+          <ul>
+            <li><strong>Precision:</strong> Share of flagged alerts that are genuine anomalies (prevents audit fatigue).</li>
+            <li><strong>Recall:</strong> Share of true shrinkage/error events successfully detected.</li>
+            <li><strong>F1-Score:</strong> Harmonic balance between Precision and Recall.</li>
+            <li><strong>False-Positive Rate (FPR):</strong> Share of normal inventory days mistakenly flagged (note Low-Rank Poisson keeps demand-spike false alarms near zero while Isolation Forest flags normal demand surges).</li>
+            <li><strong>ROC-AUC:</strong> Overall ranking quality across all risk score thresholds.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PAGE 6: RECOMMENDATIONS -->
+      <section id="page-recommendations" class="page-view">
+        <div class="card filter-card rec-toolbar">
+          <div class="checkbox-row">
+            <strong>Priority Filter:</strong>
+            <label><input type="checkbox" class="fltPrio" value="Critical" checked /> Critical</label>
+            <label><input type="checkbox" class="fltPrio" value="High" checked /> High</label>
+            <label><input type="checkbox" class="fltPrio" value="Medium" checked /> Medium</label>
+            <label><input type="checkbox" class="fltPrio" value="Low" checked /> Low</label>
+          </div>
+          <button id="downloadRecsBtn" class="btn-secondary" type="button">Download Action Plan (CSV)</button>
+        </div>
+        <div class="kpi-grid kpi-grid-3" id="recKpis"></div>
+        <div id="recCardsList" class="rec-list"></div>
+        <div class="card table-card">
+          <h3>Structured Loss-Prevention Action Plan</h3>
+          <div class="table-wrap" id="tblRecommendations"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

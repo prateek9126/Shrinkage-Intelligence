@@ -1,0 +1,2 @@
+data/retail_inventory.json filter=lfs diff=lfs merge=lfs -text
+reports/csv_db_fallback/scored_inventory_snapshot.csv filter=lfs diff=lfs merge=lfs -text

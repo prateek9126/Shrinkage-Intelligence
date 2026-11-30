@@ -1,0 +1,7 @@
+scenario_label,record_count,Rule_flagged,Rule_rate_pct,IForest_flagged,IForest_rate_pct,Poisson_flagged,Poisson_rate_pct
+Mislabeling,428,428,100.0,400,93.46,426,99.53
+Normal variation,208813,183,0.09,6161,2.95,415,0.2
+Recording error,942,942,100.0,941,99.89,937,99.47
+Spoilage,4623,4622,99.98,4621,99.96,3873,83.78
+Theft-like unexplained discrepancy,1194,1012,84.76,837,70.1,1050,87.94
+Normal: Sudden demand spike,1393,0,0.0,266,19.1,4,0.29

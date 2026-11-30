@@ -1,0 +1,98 @@
+[
+  {
+    "store_id": "STR-001",
+    "store_name": "Manhattan Midtown Flagship",
+    "location": "New York, NY",
+    "format": "Urban Flagship",
+    "volume_factor": 1.45,
+    "shrink_factor": 1.15
+  },
+  {
+    "store_id": "STR-002",
+    "store_name": "Brooklyn Park Slope Market",
+    "location": "Brooklyn, NY",
+    "format": "Urban Supermarket",
+    "volume_factor": 1.15,
+    "shrink_factor": 1
+  },
+  {
+    "store_id": "STR-003",
+    "store_name": "Jersey City Express",
+    "location": "Jersey City, NJ",
+    "format": "Express Urban",
+    "volume_factor": 0.85,
+    "shrink_factor": 1.55
+  },
+  {
+    "store_id": "STR-004",
+    "store_name": "Boston Back Bay Grocer",
+    "location": "Boston, MA",
+    "format": "Urban Supermarket",
+    "volume_factor": 1.1,
+    "shrink_factor": 0.9
+  },
+  {
+    "store_id": "STR-005",
+    "store_name": "Philadelphia Suburban Hub",
+    "location": "Philadelphia, PA",
+    "format": "Suburban Superstore",
+    "volume_factor": 1.3,
+    "shrink_factor": 0.85
+  },
+  {
+    "store_id": "STR-006",
+    "store_name": "Chicago Loop Fresh",
+    "location": "Chicago, IL",
+    "format": "Express Urban",
+    "volume_factor": 0.95,
+    "shrink_factor": 1.5
+  },
+  {
+    "store_id": "STR-007",
+    "store_name": "Austin Domain Superstore",
+    "location": "Austin, TX",
+    "format": "Suburban Superstore",
+    "volume_factor": 1.25,
+    "shrink_factor": 0.8
+  },
+  {
+    "store_id": "STR-008",
+    "store_name": "Seattle Pike Provisions",
+    "location": "Seattle, WA",
+    "format": "Urban Supermarket",
+    "volume_factor": 1.05,
+    "shrink_factor": 1.05
+  },
+  {
+    "store_id": "STR-009",
+    "store_name": "San Diego Coastal Market",
+    "location": "San Diego, CA",
+    "format": "Suburban Superstore",
+    "volume_factor": 0.9,
+    "shrink_factor": 0.95
+  },
+  {
+    "store_id": "STR-010",
+    "store_name": "Denver Mile High Mart",
+    "location": "Denver, CO",
+    "format": "Regional Hyper",
+    "volume_factor": 1.2,
+    "shrink_factor": 0.9
+  },
+  {
+    "store_id": "STR-011",
+    "store_name": "Atlanta Midtown Corner",
+    "location": "Atlanta, GA",
+    "format": "Express Urban",
+    "volume_factor": 0.88,
+    "shrink_factor": 1.45
+  },
+  {
+    "store_id": "STR-012",
+    "store_name": "Miami Brickell Fresh",
+    "location": "Miami, FL",
+    "format": "Urban Flagship",
+    "volume_factor": 1.35,
+    "shrink_factor": 1.2
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "name": "retail-shrinkage-system",
+  "version": "1.0.0",
+  "description": "TX-MGT-01: AI-Powered Retail Inventory Shrinkage Detection and Loss Attribution System (Node.js + Express + HTML/CSS/JS + JSON Storage)",
+  "main": "server.js",
+  "scripts": {
+    "generate": "node backend/dataGenerator.js",
+    "pipeline": "node backend/runPipeline.js",
+    "start": "node server.js",
+    "test": "node --test tests-node/*.test.js"
+  },
+  "keywords": [
+    "retail",
+    "inventory-shrinkage",
+    "poisson-matrix",
+    "anomaly-detection",
+    "express",
+    "plotly"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

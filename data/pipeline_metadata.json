@@ -1,0 +1,33 @@
+{
+  "project_id": "TX-MGT-01",
+  "storage_backend": "json_file",
+  "date_range": [
+    "2026-04-01",
+    "2026-09-27"
+  ],
+  "total_records": 216000,
+  "poisson_fit": {
+    "nStores": 12,
+    "nSkus": 100,
+    "rank": 3,
+    "l2Reg": 0.05,
+    "converged": true,
+    "nIter": 132,
+    "meanDeviance": 11.0965,
+    "minExpectedRate": 15.712,
+    "maxExpectedRate": 445.4994
+  },
+  "config": {
+    "rank": 3,
+    "l2Reg": 0.05,
+    "thresholds": {
+      "low": 1.65,
+      "medium": 2.33,
+      "high": 3.09,
+      "critical": 3.72
+    },
+    "contamination": 0.06
+  },
+  "runtime_ms": 6968,
+  "generated_at": "2026-11-30T20:02:26.634Z"
+}

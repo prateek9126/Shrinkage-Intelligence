@@ -1,0 +1,4 @@
+model,detected_anomalies,true_positives,false_positives,true_negatives,false_negatives,precision,recall,f1_score,false_positive_rate,roc_auc,detected_gt_loss,total_gt_loss,loss_capture_pct,flagged_total_loss,stores_covered,skus_covered
+Rule-Based Threshold,7187,7004,183,208630,183,0.9745,0.9745,0.9745,0.0009,0.9997,320761.02,323386.1,99.19,322873.55,12,100
+Isolation Forest,12960,6799,6161,202652,388,0.5246,0.946,0.6749,0.0295,0.9933,316045.8,323386.1,97.73,326421.3,12,100
+Low-Rank Poisson,6701,6286,415,208398,901,0.9381,0.8746,0.9052,0.002,0.9966,302286.4,323386.1,93.48,307204.01,12,100
